@@ -8,7 +8,19 @@ process IRMA {
     tuple val(sample), path(subsampled_fastq_files), path(irma_custom), val(module)
 
     output:
-    tuple val(sample), path('*'), emit: outputs
+    tuple val(sample), path("${sample}/"), emit: outputs
+    tuple val(sample), path("${sample}/amended_consensus/"), emit: amended_consensus, optional: true
+    tuple val(sample), path("${sample}/figures/"), emit: figures, optional: true
+    tuple val(sample), path("${sample}/intermediate/"), emit: intermediate, optional: true
+    tuple val(sample), path("${sample}/logs/"), emit: logs, optional: true
+    tuple val(sample), path("${sample}/matrices/"), emit: matrices, optional: true
+    tuple val(sample), path("${sample}/secondary/"), emit: secondary, optional: true
+    tuple val(sample), path("${sample}/tables/"), emit: tables, optional: true
+    tuple val(sample), path("${sample}/residual_assembly/"), emit: residual_assembly, optional: true
+    tuple val(sample), path("${sample}/secondary_assembly/"), emit: secondary_assembly, optional: true
+    tuple val(sample), path("${sample}/*.a2m"), emit: a2m, optional: true
+    tuple val(sample), path("${sample}/*.pad.fa"), emit: pad_fa, optional: true
+    tuple val(sample), path("${sample}/*.pad.txt"), emit: pad_txt, optional: true
     path 'versions.yml', emit: versions
 
     when:
