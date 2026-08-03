@@ -8,7 +8,7 @@ process IRMA {
     tuple val(sample), path(subsampled_fastq_files), path(irma_custom), val(module)
 
     output:
-    tuple val(sample), path("${sample}/"), emit: outputs
+    tuple val(sample), path("${sample}/"), emit: directory
     tuple val(sample), path("${sample}/amended_consensus/"), emit: amended_consensus, optional: true
     tuple val(sample), path("${sample}/figures/"), emit: figures, optional: true
     tuple val(sample), path("${sample}/intermediate/"), emit: intermediate, optional: true
