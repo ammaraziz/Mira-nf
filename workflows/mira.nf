@@ -7,9 +7,9 @@
 //
 // SUBWORKFLOW: Consisting of a mix of local and nf-core/modules
 //
-include { STAGES3FILES        } from '../modules/local/stages3files'
+include { STAGES3FILES         } from '../modules/local/stages3files'
 include { CONCATFASTQS         } from '../modules/local/concatfastqs'
-include { NEXTFLOWSAMPLESHEET } from '../modules/local/nextflowsamplesheet'
+include { NEXTFLOWSAMPLESHEET  } from '../modules/local/nextflowsamplesheet'
 include { INPUT_CHECK          } from '../subworkflows/local/input_check'
 include { READQC               } from '../subworkflows/local/readqc'
 include { PREPILLUMINAREADS    } from '../subworkflows/local/prepilluminareads'
